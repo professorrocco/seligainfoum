@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Se Liga · Informática Empresarial · 1º ADM · Meu primeiro dia na empresa</title>
+<style>
+:root{--bg:#0f0f24;--card:#1c1c3a;--ink:#f4f4ff;--mut:#c9c9e6;--pink:#ff5fa8;--cyan:#3be8ff;--yel:#ffd84d;--grn:#5dff9d;--line:#3a3a66}
+*{box-sizing:border-box}html{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+a{color:var(--cyan)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#0b0b1c;border-bottom:2px solid var(--pink)}
+.top b{font-size:1rem;letter-spacing:.02em}
+.btn,.home{font:inherit;font-size:.95rem;font-weight:700;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--yel);color:#141414}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.hero h1{margin:.2em 0;font-size:2rem;color:var(--yel)}
+.kicker{margin:0;color:var(--cyan);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+h2{font-size:1.6rem;margin:.3em 0;color:var(--yel)}h3{font-size:1.2rem;margin:1.4em 0 .4em;color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mcard{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--ink);background:linear-gradient(160deg,#25254d,#1a1a35);border:2px solid var(--cyan);border-radius:16px;padding:18px;cursor:pointer}
+.mcard:hover,.mcard:focus-visible{border-color:var(--yel);outline:none;transform:translateY(-2px)}
+.mcard .ic{font-size:2.2rem}.mcard b{font-size:1.25rem;color:var(--yel)}.mcard span{color:var(--mut)}
+.say{float:right;font:inherit;font-size:.85rem;background:transparent;color:var(--cyan);border:1px solid var(--cyan);border-radius:999px;padding:4px 12px;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}figcaption{font-size:.85rem;color:var(--mut);margin-top:6px}
+.steps{list-style:none;padding:0;margin:0}
+.st{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cyan);border-radius:12px;padding:12px 14px;margin:10px 0}
+.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:700}
+.chk input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:#5dff9d}
+.st:has(input:checked){border-left-color:var(--grn);opacity:.85}
+.sb{margin-left:36px}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;background:#33335e;color:var(--cyan);border-radius:6px;padding:1px 6px;vertical-align:middle;margin-right:4px}
+code{background:#2a2a52;color:#ffe9a8;border-radius:5px;padding:1px 5px;font-size:.9em;font-family:ui-monospace,Consolas,monospace}
+.code{position:relative;margin:10px 0}
+pre{background:#090916;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:.8rem;line-height:1.45;margin:6px 0}
+pre code{background:none;color:#e8e8ff;padding:0}
+.cp{font:inherit;font-size:.85rem;font-weight:700;background:var(--grn);color:#0c2414;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+.lv{border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--card);border:2px solid}
+.lv1{border-color:#5dff9d}.lv2{border-color:#3be8ff}.lv3{border-color:#ff5fa8}
+.lv h4{margin:.2em 0 .4em;font-size:1.05rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.badge{background:var(--yel);color:#141414;border-radius:8px;padding:2px 8px;font-size:.85rem}
+.pts{margin-left:auto;color:var(--yel);font-size:.9rem}
+.lv ul,.deliver ol,.paper ol,.rules ul{padding-left:1.2em;margin:.3em 0}.lv li,.paper li{margin:.35em 0}
+.hint{margin-top:10px;background:#141432;border:2px solid var(--yel);border-radius:12px;padding:10px 12px}
+.hint summary{cursor:pointer;font-weight:800;color:var(--yel);font-size:1.02rem;min-height:32px}
+.tip{color:var(--mut);font-size:.9rem}
+.warn{background:#3a1630;border-left:5px solid var(--pink);border-radius:8px;padding:8px 12px;font-size:.92rem}
+.paper{border:2px dashed var(--yel)}
+.ponly{display:none}
+table.sheet{border-collapse:collapse;width:100%;font-size:.85rem;background:#fff;color:#111;border-radius:8px;overflow:hidden}
+.sheet th{background:#e8eaed;color:#333;font-weight:600;padding:4px 6px;border:1px solid #c6c6c6;font-size:.75rem}
+.sheet td{border:1px solid #d0d0d0;padding:4px 8px}.sheet td.f{color:#0b57d0;font-family:ui-monospace,Consolas,monospace}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.sheet{min-width:420px}
+.car{margin-top:10px}.vp{overflow:hidden;border-radius:12px;background:#10102a;border:1px solid var(--line);touch-action:pan-y}
+.track{display:flex;transition:transform .35s ease}
+.sl{flex:0 0 100%;min-width:0;padding:14px 16px;min-height:150px}
+.sln{margin:0 0 6px;color:var(--cyan);font-size:.85rem}.sln b{color:var(--yel);font-size:1rem}
+.nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.arw{font:inherit;font-size:1.1rem;width:48px;height:44px;border-radius:12px;border:2px solid var(--yel);background:#24244a;color:var(--yel);cursor:pointer}
+.arw:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--yel);background:transparent;padding:0;cursor:pointer}
+.dot[aria-current="true"]{background:var(--yel)}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--grn);color:#0c2414;font-weight:700;padding:10px 16px;border-radius:10px;display:none;z-index:9}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px}
+@media (max-width:520px){html{font-size:17px}.sb{margin-left:0}.hero h1{font-size:1.6rem}}
+@media print{
+ body{background:#fff;color:#000;font-size:13pt}
+ #printarea{display:none}
+ body.printing > *:not(#printarea){display:none!important}
+ body.printing #printarea{display:block}
+ #printarea .paper{border:0;background:#fff;color:#000;margin:0;padding:0}
+ #printarea .ponly{display:block;margin-bottom:12pt}
+ #printarea .print{display:none}
+ #printarea code{background:none;color:#000;border:1px solid #999}
+ #printarea .tag{background:none;color:#000;border:1px solid #000}
+ #printarea li{margin:8pt 0}
+}
+#printarea{display:none}
+
+.leg{display:flex;flex-wrap:wrap;gap:8px}.k{display:inline-block;border-radius:8px;padding:3px 10px;font-size:.85rem;font-weight:700}
+.k.k1,tr.k1 td:first-child{background:#cfe3ff;color:#0b2a55}.k.k2,tr.k2 td:first-child{background:#fff1b8;color:#4a3a00}.k.k3,tr.k3 td:first-child{background:#ffd6d6;color:#5c0b0b}
+table.map{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--card)}
+.map th{background:#2a2a52;color:var(--yel);text-align:left;padding:6px 8px}
+.map td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.map td:first-child{font-weight:800;border-radius:4px;width:30%}
+.map td:last-child{color:var(--mut);width:18%}
+
+.hint.ent{border-color:var(--cyan)}.hint.ent summary{color:var(--cyan)}
+.sd .shb{display:inline-block;background:#c2e7ff;color:#001d35;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem}
+.dlg{margin-top:10px;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:10px 12px;max-width:360px;font-size:.85rem;color:#1d1d1d}
+.dlg .row{margin:6px 0;padding:6px 8px;border-radius:6px;background:#f1f3f4}.dlg .row.ok{background:#e6f4ea}
+.role{float:right;color:#0b57d0}
+.btns2{display:flex;justify-content:space-between;margin-top:8px}
+.cp2{border:1px solid #747775;border-radius:999px;padding:4px 12px;color:#0b57d0;font-weight:700}
+.done{background:#0b57d0;color:#fff;border-radius:999px;padding:4px 14px;font-weight:700}
+.cr{background:#fff;border:1px solid #dadce0;border-radius:10px;padding:10px 12px;max-width:380px;font-size:.85rem;color:#1d1d1d}
+.crh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.stt{color:#188038;font-weight:700}
+.crb{display:inline-block;border:1px solid #747775;border-radius:6px;padding:5px 10px;color:#0b57d0;font-weight:700}
+.crm{display:flex;gap:6px;margin:8px 0}.crm span{border:1px solid #dadce0;border-radius:6px;padding:4px 8px;background:#f8f9fa}
+.crf{overflow:hidden;margin:6px 0;border:1px solid #0b57d0;border-radius:6px;padding:6px 8px;font-family:ui-monospace,Consolas,monospace;font-size:.75rem;color:#0b57d0}
+.crb2{font-family:system-ui,Arial;color:#0b57d0;font-weight:700}
+.att{border:1px solid #dadce0;border-radius:6px;padding:6px 8px;margin:6px 0;background:#f8f9fa}
+.crb3{display:inline-block;background:#1a73e8;color:#fff;border-radius:6px;padding:6px 16px;font-weight:700;margin-top:4px}
+.avs{display:flex;flex-wrap:wrap;gap:8px}.av{background:#fff;border-radius:8px;padding:8px 10px;font-size:.85rem;color:#1d1d1d;display:flex;flex-direction:column;gap:2px}
+.av.ok{border:2px solid #188038}.av.bad{border:2px solid #d93025}
+.ms td{white-space:nowrap}.ms.mini td{white-space:normal;word-break:normal;overflow-wrap:anywhere;font-size:.68rem;padding:3px 4px;min-width:0}.ms.mini th{padding:2px 3px}
+
+.lv{border:2px solid var(--line)}
+.team{border:2px solid var(--cyan)}.team ol{padding-left:1.2em}.team li{margin:.45em 0}
+.slh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rp{font:inherit;font-size:.75rem;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+body:not(.anim-on) .rp{display:none}
+.vis{background:#f6f7fb;color:#1d1d1d;border-radius:10px;padding:10px;margin:6px 0 10px;overflow-x:auto}
+.ms{max-width:420px}
+.ms table{border-collapse:collapse;font-size:.8rem;background:#fff;width:100%}
+.ms th{background:#e8eaed;color:#444;font-weight:600;border:1px solid #c6c6c6;padding:3px 6px;font-size:.72rem}
+.ms td{border:1px solid #dadce0;padding:4px 8px;min-width:46px;height:26px}
+.ms td.h{font-weight:700}
+.ms td.sel{outline:2px solid #1a73e8;outline-offset:-2px;background:#fff}
+.ms td.r1{background:#e8f0fe;outline:2px dashed #1a73e8;outline-offset:-2px}
+.ms td.r2{background:#fce8e6;outline:2px dashed #d93025;outline-offset:-2px}
+.ms td.r3{background:#f3e8fd;outline:2px dashed #9334e6;outline-offset:-2px}
+.ms td.fl{background:#e8f0fe}
+.fb{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #c6c6c6;border-bottom:0;padding:4px 8px;font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
+.fb .nm{color:#444;min-width:30px;font-weight:700}.fb .fx{color:#888;font-style:italic}.fb .fv{color:#0b57d0}
+.cap2{margin:.5em 0 0;font-size:.9rem;color:#1d1d1d}.cap2 code{background:#e8eaed;color:#111}
+kbd{background:#333;color:#fff;border-radius:4px;padding:1px 6px;font-size:.8rem}
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+.mi{display:inline-block;background:#fff;border:1px solid #c6c6c6;border-radius:6px;padding:4px 10px;font-size:.85rem;color:#1d1d1d}
+.ma{color:#666}
+.chart{background:#fff;border:1px solid #dadce0;border-radius:8px;padding:8px 10px;margin-top:8px;max-width:360px}
+.ct{margin:0 0 6px;font-weight:700;font-size:.85rem;color:#1d1d1d;min-height:1.2em}
+.bars{display:flex;align-items:flex-end;gap:14px;height:110px;border-bottom:2px solid #999;padding:0 6px}
+.bc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar{width:34px;background:#4285f4;border-radius:3px 3px 0 0}
+.bc small{font-size:.65rem;color:#444;margin-top:2px;position:relative;top:16px}
+.chart .bars{margin-bottom:18px}
+.colab{background:#1e1e1e;border-radius:8px;padding:8px;font-family:ui-monospace,Consolas,monospace;font-size:.75rem;color:#d4d4d4;max-width:460px}
+.cc{display:flex;gap:8px;align-items:flex-start}
+.run{flex:none;width:26px;height:26px;border-radius:50%;background:#e8eaed;color:#1e1e1e;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem}
+.code div{white-space:pre-wrap;word-break:break-word}
+.out{margin-top:6px;border-top:1px solid #444;padding-top:6px}.out .ol{display:block;white-space:pre;color:#e8e8e8}
+.out .ty{color:#9cdcfe}
+.pc{background:#1e1e1e;color:#d4d4d4;border-radius:8px;padding:8px 10px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;max-width:460px}
+.pc div{white-space:pre-wrap;word-break:break-word;border-radius:4px;padding:0 4px}.pc .hl{background:#3a3d16}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1.15rem;color:#1d1d1d;margin:4px 0}
+.eq b{background:#fff;border:2px solid #1a73e8;border-radius:8px;padding:2px 10px}
+.ob{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.okb,.badb{border-radius:8px;padding:8px;font-size:.85rem;color:#1d1d1d}.okb{background:#e6f4ea;border:2px solid #188038}.badb{background:#fce8e6;border:2px solid #d93025}
+.okb code,.badb code{background:rgba(0,0,0,.06);color:#111}
+.brw{background:#fff;border:1px solid #c6c6c6;border-radius:999px;padding:5px 14px;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;color:#1d1d1d;max-width:360px}
+.nbtn{display:inline-block;margin-top:10px;background:#1a73e8;color:#fff;border-radius:8px;padding:6px 14px;font-weight:700;font-size:.9rem}
+.top b{font-size:.95rem}.animt{flex:none;font:inherit;font-size:.75rem;font-weight:700;border:2px solid var(--cyan);background:transparent;color:var(--cyan);border-radius:999px;padding:6px 12px;cursor:pointer}
+.animt[aria-pressed="true"]{background:var(--cyan);color:#06222a}
+@keyframes ap{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes ty{from{width:0}to{width:calc(var(--n)*1ch)}}
+@keyframes fl{0%{background:#fff}50%{background:#aecbfa}100%{background:#e8f0fe}}
+@keyframes pu{0%,100%{box-shadow:0 0 0 0 rgba(251,188,4,0)}50%{box-shadow:0 0 0 4px rgba(251,188,4,.95)}}
+@keyframes gr{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ap{display:inline-block}
+.anim-on .sl.play .ap{animation:ap .45s ease var(--d,0s) both}
+.anim-on .sl.play .ty{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;animation:ty 1.3s steps(var(--n)) var(--d,0s) both}
+.anim-on .sl.play .fl{animation:fl .7s ease var(--d,0s) both}
+.anim-on .sl.play .pu{animation:pu 1.1s ease var(--d,0s) 3}
+.anim-on .sl.play .gr{transform-origin:bottom;animation:gr .6s ease var(--d,0s) both}
+.menu .ap,.eq .ap{display:inline-flex}
+@media (max-width:520px){.ob{grid-template-columns:1fr}}
+
+.dp{background:#fff;border-radius:8px;max-width:420px;box-shadow:0 1px 4px rgba(0,0,0,.25);overflow:hidden}
+.dph{background:#f1f3f4;color:#444;font-size:.75rem;padding:4px 10px;border-bottom:1px solid #dadce0}
+.dpb{padding:12px 16px;color:#1d1d1d;font-size:.85rem;font-family:Arial,sans-serif}
+.dl{min-height:1.4em;margin:2px 0}.dl.t1{font-weight:800;font-size:1rem}.dl.t2{font-weight:800;color:#0b57d0;margin-top:8px}
+.dl.hl{background:#fff1b8;border-radius:4px;padding:0 4px}.dl.gr{color:#777;font-style:italic}
+.c2m{display:flex;flex-direction:column;gap:6px;max-width:420px}
+.bub{background:#dcf8c6;color:#1d1d1d;border-radius:12px 12px 12px 2px;padding:8px 12px;font-size:.9rem}
+.arr{color:#1d1d1d;font-weight:700;font-size:.85rem}
+.formal{background:#fff;color:#1d1d1d;border:2px solid #0b57d0;border-radius:8px;padding:8px 12px;font-size:.88rem}
+.mail{background:#fff;color:#1d1d1d;border-radius:8px;border:1px solid #dadce0;max-width:440px;font-size:.85rem;font-family:Arial,sans-serif}
+.mr{border-bottom:1px solid #eee;padding:6px 10px}.mr b{color:#666;display:inline-block;min-width:62px}
+.mb{padding:8px 10px}.mb div{min-height:1.3em}
+.phish .pl{padding:6px 10px;border-bottom:1px solid #eee}
+.flag{display:inline-block;background:#fce8e6;color:#a50e0e;border:1px solid #d93025;border-radius:6px;padding:0 6px;font-size:.75rem;font-weight:700;margin-left:4px}
+.ck{background:#fff;color:#1d1d1d;border-radius:8px;padding:8px 12px;font-size:.88rem;max-width:420px}.ck div{margin:3px 0}
+.sld{aspect-ratio:16/9;max-width:360px;border-radius:6px;padding:14px 16px;box-shadow:0 2px 6px rgba(0,0,0,.35);font-family:Arial,sans-serif;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.sld h5{margin:0;font-size:1.15rem}.sld p{margin:0;font-size:.8rem}.sld ul{margin:0;padding-left:1.1em;font-size:.8rem}
+.sld .nm{margin-top:auto;font-size:.65rem;opacity:.95;border-top:1px solid currentColor;padding-top:3px}
+.sld.bad{outline:3px solid #d93025}.sld.good{outline:3px solid #188038}
+.pal{display:flex;gap:10px;flex-wrap:wrap}.sw{background:#fff;border-radius:8px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#1d1d1d}
+.sw i{display:block;width:56px;height:40px;border-radius:6px;border:1px solid #ccc}.sw code{background:#eee;color:#111;font-size:.72rem}.sw small{font-size:.7rem}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two2>*{min-width:0}
+.tt{border-collapse:collapse;background:#fff;color:#1d1d1d;font-size:.8rem}.tt td,.tt th{border:1px solid #ccc;padding:4px 8px}.tt th{background:#e8eaed}
+.quote p{margin:.35em 0}
+.ap:has(>.sld){display:block}.sld{width:100%}
+.lbl{font-size:.75rem;font-weight:800;margin:2px 0;color:#1d1d1d}
+@media (max-width:520px){.two2{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="top"><b>🎯 Se Liga · Informática Empresarial</b><button class="animt" id="animt" type="button" aria-pressed="true">✨ Animação ligada</button></div>
+<main>
+<section class="mis" id="sl">
+ <p class="kicker">Se Liga · Informática Empresarial · 1º ADM</p>
+ <h2>🏢 Meu primeiro dia na empresa</h2>
+ <div class="story card"><button class="say" type="button" data-say="hs">🔊 Ouvir</button><p id="hs">Esta é a atividade do Se Liga para vocês recuperarem a nota. A empresa <b>Neon Entregas</b> contratou a sua equipe como assistentes administrativos. No primeiro dia, a gerente pediu 3 tarefas: deixar mensagens com cara de empresa, responder uma cliente por e-mail sem cair em golpe e checar um boato. Eu quero tudo isso num <b>Documento Google</b>.</p></div>
+
+ <div class="card rules"><h3>📌 Como funciona</h3><ul>
+  <li>⭐ A atividade tem <b>3 níveis</b>, do mais simples ao mais difícil. O objetivo é chegar no <b>Nível 3</b>. Para eu aceitar a entrega, vocês precisam entregar <b>pelo menos o Nível 1 completo</b>.</li>
+  <li>📝 Pode ser feita no computador ou à mão (versão papel lá no final). As duas valem igual.</li>
+  <li>🗣️ Eu posso pedir para qualquer pessoa do grupo explicar uma parte. Todo mundo precisa saber o que fez.</li>
+  <li>🤖 Texto copiado de IA ou da internet eu não aceito: quero as palavras de vocês.</li>
+  <li>💡 Travou? Cada nível tem dicas com desenho. Passem uma por uma com as setas.</li>
+  <li>🐞 Achou erro na atividade? Comentem no Classroom citando o código (ex.: <b>IE1-N2a</b>).</li></ul></div>
+
+ <div class="card team"><h3>👥 Grupos: como eu vou saber quem fez</h3>
+  <p>Podem fazer em grupo de até 4 pessoas ou sozinhos. Eu confiro os nomes direto no arquivo, então sigam estas regras:</p>
+  <ol>
+<li><b class="tag">IE1-G1</b> Na <b>linha 2</b> do documento, logo abaixo do título, escrevam o <b>nome completo e o número</b> de todos do grupo, separados por ponto e vírgula. Exemplo: <code>Ana Souza nº 3; Bruno Lima nº 5</code></li>
+<li><b class="tag">IE1-G2</b> <b>Cada pessoa</b> do grupo entrega a atividade na própria conta do Classroom, com o mesmo link do documento. Quem não entregar na sua conta fica sem a atividade, mesmo com o nome no documento.</li>
+<li><b class="tag">IE1-G3</b> Nome em comentário eu não considero. Vale o que está na linha 2.</li>
+<li><b class="tag">IE1-G4</b> O documento precisa abrir para mim: <b>Compartilhar → Qualquer pessoa com o link → Leitor</b>.</li></ol></div>
+
+ <h3>🗺️ O que eu quero em cada lugar</h3>
+ <p>Eu vou dizer o que vocês escrevem em cada lugar. Olhem a cor:</p><p class="leg"><span class="k k1">Escrevam igual ao que eu pedi</span> <span class="k k2">Vocês escrevem com as palavras de vocês</span></p><div class="tw"><table class="map"><thead><tr><th>Onde</th><th>O que eu quero</th><th>Quando</th></tr></thead><tbody><tr class="k1"><td>Linha 1</td><td><b>SE LIGA – MEU PRIMEIRO DIA NA NEON ENTREGAS</b></td><td>Começo</td></tr><tr class="k2"><td>Linha 2</td><td>Nome completo e número de todos do grupo, separados por <code>;</code></td><td>Começo</td></tr><tr class="k1"><td>Título</td><td><b>PARTE 1 – MENSAGENS</b></td><td>Nível 1</td></tr><tr class="k2"><td>Abaixo</td><td><b>Mensagem 1:</b>, <b>Mensagem 2:</b> e <b>Mensagem 3:</b>, cada uma com a versão profissional que vocês escreveram</td><td>Nível 1</td></tr><tr class="k2"><td>Abaixo</td><td><b>Situação A:</b>, <b>Situação B:</b> e <b>Situação C:</b>, cada uma com o canal escolhido e o porquê</td><td>Nível 1</td></tr><tr class="k1"><td>Título</td><td><b>PARTE 2 – E-MAIL</b></td><td>Nível 2</td></tr><tr class="k2"><td>Abaixo</td><td>O e-mail para a cliente: <b>Para</b>, <b>Assunto</b>, saudação, texto, despedida e assinatura</td><td>Nível 2</td></tr><tr class="k2"><td>Abaixo</td><td><b>Sinais de golpe:</b> 3 sinais do e-mail falso e o que fazer com ele</td><td>Nível 2</td></tr><tr class="k1"><td>Título</td><td><b>PARTE 3 – BOATO</b></td><td>Nível 3</td></tr><tr class="k2"><td>Abaixo</td><td>As 5 perguntas da checagem, cada uma com a resposta de vocês</td><td>Nível 3</td></tr><tr class="k2"><td>Abaixo</td><td><b>Comunicado oficial:</b> o texto para os clientes</td><td>Nível 3</td></tr></tbody></table></div>
+
+ <h3>🪜 Passo a passo para começar</h3>
+ <ol class="steps"><li class="st" data-id="IE1-P1"><label class="chk"><input type="checkbox" data-save="IE1-P1"><span><b class="tag">IE1-P1</b> Criem o documento</span></label><div class="sb"><p>Abram o <a href="https://docs.new" target="_blank" rel="noopener">Google Documentos</a> (documento em branco). Deem o nome do arquivo de <b>Se Liga – Primeiro dia</b> (cliquem em “Documento sem título”, em cima à esquerda).</p></div></li><li class="st" data-id="IE1-P2"><label class="chk"><input type="checkbox" data-save="IE1-P2"><span><b class="tag">IE1-P2</b> Escrevam o título na linha 1</span></label><div class="sb"><p>Na primeira linha eu quero exatamente: <b>SE LIGA – MEU PRIMEIRO DIA NA NEON ENTREGAS</b>.</p></div></li><li class="st" data-id="IE1-P3"><label class="chk"><input type="checkbox" data-save="IE1-P3"><span><b class="tag">IE1-P3</b> Escrevam os nomes na linha 2</span></label><div class="sb"><p>Apertem Enter e, na segunda linha, escrevam o nome completo e o número de cada pessoa do grupo, separados por ponto e vírgula.</p></div></li><li class="st" data-id="IE1-P4"><label class="chk"><input type="checkbox" data-save="IE1-P4"><span><b class="tag">IE1-P4</b> Deixem os títulos das partes prontos</span></label><div class="sb"><p>Pulem uma linha e escrevam, um embaixo do outro, com uma linha em branco entre eles: <b>PARTE 1 – MENSAGENS</b>, <b>PARTE 2 – E-MAIL</b> e <b>PARTE 3 – BOATO</b>. Vocês vão escrever as respostas embaixo de cada título.</p></div></li><li class="st" data-id="IE1-P5"><label class="chk"><input type="checkbox" data-save="IE1-P5"><span><b class="tag">IE1-P5</b> Confiram com o meu exemplo e comecem o Nível 1</span></label><div class="sb"><p>Comparem com o meu exemplo logo abaixo: a ordem das coisas precisa ser a mesma.</p></div></li></ol>
+
+ <h3>👀 Meu exemplo, para conferir os lugares</h3>
+ <p>Os textos em cinza são só para mostrar o lugar de cada resposta. Vocês escrevem as respostas de vocês.</p>
+ <div class="dp"><div class="dph">📄 Se Liga – Primeiro dia</div><div class="dpb"><div class="dl t1 ">SE LIGA – MEU PRIMEIRO DIA NA NEON ENTREGAS</div><div class="dl hl ">Ana Souza nº 3; Bruno Lima nº 5</div><div class="dl  "></div><div class="dl t2 ">PARTE 1 – MENSAGENS</div><div class="dl gr ">Mensagem 1: (a versão profissional de vocês)</div><div class="dl gr ">Mensagem 2: …</div><div class="dl gr ">Mensagem 3: …</div><div class="dl gr ">Situação A: canal … porque …</div><div class="dl gr ">Situação B: …</div><div class="dl gr ">Situação C: …</div><div class="dl t2 ">PARTE 2 – E-MAIL</div><div class="dl gr ">Para: … / Assunto: … / Prezada … / texto / Atenciosamente / assinatura</div><div class="dl gr ">Sinais de golpe: 1) … 2) … 3) … O que fazer: …</div><div class="dl t2 ">PARTE 3 – BOATO</div><div class="dl gr ">1. Quem disse? … 2. Onde foi publicado? … (até a 5)</div><div class="dl gr ">Comunicado oficial: …</div></div></div>
+
+ <h3>⭐ Os 3 níveis</h3>
+ <div class="lv"><h4><span class="badge">Nível 1</span> Mensagens profissionais <span class="pts">obrigatório</span></h4><p>Embaixo de <b>PARTE 1 – MENSAGENS</b>, eu quero:</p><ul>
+   <li><b class="tag">IE1-N1a</b> Reescrevam as 3 mensagens abaixo como mensagens profissionais. Escrevam <b>Mensagem 1:</b>, <b>Mensagem 2:</b> e <b>Mensagem 3:</b> antes de cada uma.</li></ul><div class="card quote"><p><b class="tag">Mensagem 1</b> “e aí chefe, amanhã n vou pq to mó cansado kkk”</p>
+<p><b class="tag">Mensagem 2</b> “manda o boleto aí mano, rapidão”</p>
+<p><b class="tag">Mensagem 3</b> “o pedido de vcs atrasou mas relaxa q chega”</p></div>
+   <ul><li><b class="tag">IE1-N1b</b> Para cada situação abaixo, escrevam <b>Situação A:</b>, <b>B:</b> e <b>C:</b>, o canal que vocês usariam e uma frase com o porquê.</li></ul><div class="card quote"><p><b class="tag">Situação A</b> Avisar a equipe que a reunião já começou e falta gente.</p>
+<p><b class="tag">Situação B</b> Mandar o contrato para o cliente ler e assinar.</p>
+<p><b class="tag">Situação C</b> Resolver a reclamação de um cliente muito irritado.</p>
+<p>Canais que podem usar: <b>chat da empresa</b>, <b>e-mail</b>, <b>ligação</b>, <b>reunião</b>.</p></div><details class="hint"><summary>💡 Travou? Ver dicas (5)</summary><div class="car" data-n="5"><div class="vp"><div class="track"><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 1 de 5"><div class="slh"><p class="sln">Dica 1 de 5 · <b>Pessoal × profissional</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="c2m"><span class="ap " style="--d:0.2s"><div class="bub">💬 e aí chefe, amanhã n vou pq to mó cansado kkk</div></span><span class="ap " style="--d:1.0s"><div class="arr">⬇️ reescrever</div></span><span class="ap " style="--d:1.8s"><div class="formal">✉️ Bom dia, Sr. Carlos. Amanhã não poderei comparecer porque não estou me sentindo bem. Peço desculpas e fico à disposição. Ana Souza</div></span></div></div><p>Mensagem pessoal é para amigo. No trabalho eu quero: cumprimento, frase completa, o motivo, desculpas quando for o caso, e o nome no final.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 2 de 5"><div class="slh"><p class="sln">Dica 2 de 5 · <b>O que eu tiro da mensagem</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="ob"><div class="okb">✅ Bom dia · não poderei · porque · Peço desculpas</div><div class="badb">❌ e aí · n · pq · mó · kkk · mano · rapidão · vcs · relaxa</div></div></div><p>Sem gíria, sem abreviação (<i>pq</i>, <i>vcs</i>, <i>n</i>) e sem risada (<i>kkk</i>).</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 3 de 5"><div class="slh"><p class="sln">Dica 3 de 5 · <b>A receita da mensagem</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="ck"><span class="ap " style="--d:0.3s"><div>✅ Cumprimento (Bom dia, Prezado…)</div></span><span class="ap " style="--d:0.8s"><div>✅ O que aconteceu ou o que eu preciso</div></span><span class="ap " style="--d:1.3s"><div>✅ Motivo ou prazo</div></span><span class="ap " style="--d:1.8s"><div>✅ Agradecimento ou desculpas</div></span><span class="ap " style="--d:2.3s"><div>✅ Nome de quem escreveu</div></span></div></div><p>Cada mensagem de vocês precisa ter essas 5 partes, nessa ordem.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 4 de 5"><div class="slh"><p class="sln">Dica 4 de 5 · <b>Mensagem para cliente</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="c2m"><span class="ap " style="--d:0.2s"><div class="bub">💬 o pedido de vcs atrasou mas relaxa q chega</div></span><span class="ap " style="--d:1.0s"><div class="arr">⬇️ reescrever</div></span><span class="ap " style="--d:1.8s"><div class="formal">✉️ Prezada cliente, informamos que o seu pedido atrasou por um problema na rota. A nova data de entrega é quinta-feira. Pedimos desculpas pelo transtorno. Equipe Neon Entregas</div></span></div></div><p>Com cliente eu quero ainda mais cuidado: explicar o problema e dizer o novo prazo.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 5 de 5"><div class="slh"><p class="sln">Dica 5 de 5 · <b>Escolher o canal</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><table class="tt"><tr><th>Canal</th><th>Quando eu uso</th></tr><tr><td>💬 Chat da empresa</td><td>Aviso rápido para a equipe</td></tr><tr><td>✉️ E-mail</td><td>Documento, contrato, registro por escrito</td></tr><tr><td>📞 Ligação / 🤝 Reunião</td><td>Assunto delicado, conversa difícil</td></tr></table></div><p>Para cada situação, escrevam o canal e uma frase com o porquê. Exemplo: “Situação B: e-mail, porque o contrato vai como anexo e fica registrado.”</p></div></div></div><div class="nav"><button class="arw prev" type="button" aria-label="Dica anterior">◀</button><div class="dots"><button class="dot" type="button" aria-label="Ir para a dica 1" data-i="0"></button><button class="dot" type="button" aria-label="Ir para a dica 2" data-i="1"></button><button class="dot" type="button" aria-label="Ir para a dica 3" data-i="2"></button><button class="dot" type="button" aria-label="Ir para a dica 4" data-i="3"></button><button class="dot" type="button" aria-label="Ir para a dica 5" data-i="4"></button></div><button class="arw next" type="button" aria-label="Próxima dica">▶</button></div></div></details></div><div class="lv"><h4><span class="badge">Nível 2</span> E-mail e golpe</h4><p>Embaixo de <b>PARTE 2 – E-MAIL</b>, eu quero:</p><ul>
+   <li><b class="tag">IE1-N2a</b> Um e-mail para a cliente <b>Marta Lima</b>, da loja Doce Sabor (<code>marta@docesabor.exemplo</code>). Ela pediu orçamento. Respondam que a entrega custa <b>R$ 15 no centro</b> e <b>R$ 22 nos bairros</b>, e que a reunião para fechar o contrato é <b>sexta-feira, às 14h</b>. Escrevam <b>Para</b>, <b>Assunto</b>, saudação, texto, despedida e assinatura.</li>
+   <li><b class="tag">IE1-N2b</b> Escrevam <b>Sinais de golpe:</b> e listem 3 sinais do e-mail falso da dica 5. Depois escrevam o que vocês fariam com ele.</li></ul><details class="hint"><summary>💡 Travou? Ver dicas (5)</summary><div class="car" data-n="5"><div class="vp"><div class="track"><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 1 de 5"><div class="slh"><p class="sln">Dica 1 de 5 · <b>As partes do e-mail</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="mail"><div class="mr"><b>Para</b> <span class="ty" style="--n:23;--d:0.2s">marta@docesabor.exemplo</span></div><div class="mr"><b>Assunto</b> <span class="ty" style="--n:37;--d:1.5999999999999999s">Orçamento de entregas – Neon Entregas</span></div><div class="mb"><span class="ap " style="--d:3.0s"><div>Prezada Sra. Marta,</div></span><span class="ap " style="--d:3.45s"><div>&nbsp;</div></span><span class="ap " style="--d:3.9s"><div>Agradecemos o contato. …</div></span><span class="ap " style="--d:4.35s"><div>&nbsp;</div></span><span class="ap " style="--d:4.8s"><div>Atenciosamente,</div></span><span class="ap " style="--d:5.25s"><div>Ana Souza</div></span><span class="ap " style="--d:5.7s"><div>Assistente administrativa – Neon Entregas</div></span></div></div></div><p>Eu quero 6 partes: <b>Para</b>, <b>Assunto</b>, saudação, texto, despedida e assinatura.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 2 de 5"><div class="slh"><p class="sln">Dica 2 de 5 · <b>O assunto</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="ob"><div class="okb">✅ Orçamento de entregas – Neon Entregas</div><div class="badb">❌ oi / urgente!!! / (vazio)</div></div></div><p>O assunto diz em poucas palavras do que se trata. Quem lê sabe antes de abrir.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 3 de 5"><div class="slh"><p class="sln">Dica 3 de 5 · <b>O texto</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="ck"><span class="ap " style="--d:0.3s"><div>✅ Agradecer o contato</div></span><span class="ap " style="--d:0.8s"><div>✅ Dar os preços: R$ 15 no centro e R$ 22 nos bairros</div></span><span class="ap " style="--d:1.3s"><div>✅ Confirmar a reunião: sexta-feira, às 14h</div></span><span class="ap " style="--d:1.8s"><div>✅ Colocar-se à disposição</div></span></div></div><p>Uma ideia por frase. Usem exatamente os preços e o horário que eu dei.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 4 de 5"><div class="slh"><p class="sln">Dica 4 de 5 · <b>Despedida e assinatura</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="dp"><div class="dph">📄 assinatura</div><div class="dpb"><div class="dl  "><span class="ap " style="--d:0.3s">Atenciosamente,</span></div><div class="dl  "><span class="ap " style="--d:0.8s">Ana Souza</span></div><div class="dl  "><span class="ap " style="--d:1.2s">Assistente administrativa</span></div><div class="dl  "><span class="ap " style="--d:1.6s">Neon Entregas</span></div></div></div></div><p>Despedida formal e, embaixo, nome, cargo e empresa.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 5 de 5"><div class="slh"><p class="sln">Dica 5 de 5 · <b>Achar os sinais de golpe</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="mail phish"><div class="pl">De: suporte@neon-entregas-premios.xyz <span class="ap " style="--d:0.4s"><span class=flag>🚩 Endereço estranho</span></span></div><div class="pl">URGENTE!!! Você ganhou um prêmio <span class="ap " style="--d:1.1s"><span class=flag>🚩 Pressa e prêmio fácil</span></span></div><div class="pl">Confirme sua senha em 24 horas ou perde a conta <span class="ap " style="--d:1.7999999999999998s"><span class=flag>🚩 Pede senha</span></span></div><div class="pl">Clique aqui: bit.ly/premio-neon <span class="ap " style="--d:2.4999999999999996s"><span class=flag>🚩 Link escondido</span></span></div><div class="pl">Atenciosamente, Equipe de Suporte Nenon <span class="ap " style="--d:3.1999999999999997s"><span class=flag>🚩 Erro no nome da empresa</span></span></div></div></div><p>Leiam o e-mail falso devagar. Eu quero 3 sinais de golpe e o que vocês fariam: <b>não clicar</b>, <b>não mandar senha</b>, <b>avisar o responsável</b> e apagar.</p></div></div></div><div class="nav"><button class="arw prev" type="button" aria-label="Dica anterior">◀</button><div class="dots"><button class="dot" type="button" aria-label="Ir para a dica 1" data-i="0"></button><button class="dot" type="button" aria-label="Ir para a dica 2" data-i="1"></button><button class="dot" type="button" aria-label="Ir para a dica 3" data-i="2"></button><button class="dot" type="button" aria-label="Ir para a dica 4" data-i="3"></button><button class="dot" type="button" aria-label="Ir para a dica 5" data-i="4"></button></div><button class="arw next" type="button" aria-label="Próxima dica">▶</button></div></div></details></div><div class="lv"><h4><span class="badge">Nível 3</span> Checar um boato <span class="pts">nível máximo</span></h4><p>Embaixo de <b>PARTE 3 – BOATO</b>, eu quero:</p><ul>
+   <li><b class="tag">IE1-N3a</b> Um áudio no WhatsApp diz: <i>“A Neon Entregas vai fechar e não vai devolver o dinheiro de ninguém!”</i>. O áudio não tem nome nem data, e o site da empresa não fala nada disso. Escrevam as 5 perguntas da checagem (dica 2) e respondam cada uma.</li>
+   <li><b class="tag">IE1-N3b</b> Escrevam <b>Comunicado oficial:</b> e um texto de 3 a 5 linhas para os clientes, formal, dizendo que o áudio é falso e qual é o canal oficial para dúvidas.</li></ul><details class="hint"><summary>💡 Travou? Ver dicas (4)</summary><div class="car" data-n="4"><div class="vp"><div class="track"><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 1 de 4"><div class="slh"><p class="sln">Dica 1 de 4 · <b>Boato chega assim</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="c2m"><span class="ap " style="--d:0.2s"><div class="bub">🎙️ Áudio encaminhado muitas vezes: “A Neon Entregas vai fechar e não vai devolver o dinheiro de ninguém!”</div></span></div></div><p>Áudio sem nome, sem data, só no WhatsApp. Antes de acreditar, eu quero que vocês chequem.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 2 de 4"><div class="slh"><p class="sln">Dica 2 de 4 · <b>As 5 perguntas da checagem</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="ck"><span class="ap " style="--d:0.3s"><div>✅ 1. Quem disse? (tem nome, cargo?)</div></span><span class="ap " style="--d:0.8s"><div>✅ 2. Onde foi publicado? (site oficial, jornal?)</div></span><span class="ap " style="--d:1.3s"><div>✅ 3. Tem data?</div></span><span class="ap " style="--d:1.8s"><div>✅ 4. Outras fontes confiáveis falam disso?</div></span><span class="ap " style="--d:2.3s"><div>✅ 5. O texto quer causar medo ou pressa?</div></span></div></div><p>Escrevam as 5 perguntas no documento e respondam cada uma pensando nesse áudio.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 3 de 4"><div class="slh"><p class="sln">Dica 3 de 4 · <b>Onde conferir</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="ob"><div class="okb">✅ Site oficial da empresa · jornal conhecido · canal oficial</div><div class="badb">❌ Áudio encaminhado · print sem fonte · “um amigo falou”</div></div></div><p>Fonte confiável tem nome, data e lugar oficial.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 4 de 4"><div class="slh"><p class="sln">Dica 4 de 4 · <b>O comunicado oficial</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="dp"><div class="dph">📄 comunicado</div><div class="dpb"><div class="dl t2 ">Comunicado oficial – Neon Entregas</div><div class="dl  "><span class="ap " style="--d:0.4s">Prezados clientes,</span></div><div class="dl  "><span class="ap " style="--d:0.9s">circula um áudio falso dizendo que…</span></div><div class="dl  "><span class="ap " style="--d:1.4s">A empresa continua funcionando…</span></div><div class="dl  "><span class="ap " style="--d:1.9s">Dúvidas: (canal oficial)</span></div><div class="dl  "><span class="ap " style="--d:2.4s">Atenciosamente, Neon Entregas</span></div></div></div></div><p>De 3 a 5 linhas, formal: dizer que o áudio é falso, que a empresa continua funcionando e qual é o canal oficial para dúvidas.</p></div></div></div><div class="nav"><button class="arw prev" type="button" aria-label="Dica anterior">◀</button><div class="dots"><button class="dot" type="button" aria-label="Ir para a dica 1" data-i="0"></button><button class="dot" type="button" aria-label="Ir para a dica 2" data-i="1"></button><button class="dot" type="button" aria-label="Ir para a dica 3" data-i="2"></button><button class="dot" type="button" aria-label="Ir para a dica 4" data-i="3"></button></div><button class="arw next" type="button" aria-label="Próxima dica">▶</button></div></div></details></div>
+
+ <h3>📦 Como entregar</h3>
+ <p>Vejam o passo a passo animado. Ele mostra cada clique da entrega.</p>
+ <details class="hint ent" open><summary>▶️ Ver o passo a passo da entrega</summary><div class="car" data-n="5"><div class="vp"><div class="track"><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 1 de 5"><div class="slh"><p class="sln">Passo 1 de 5 · <b>Nomes no lugar certo</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="dp"><div class="dph">📄 Se Liga – Primeiro dia</div><div class="dpb"><div class="dl t1 ">SE LIGA – MEU PRIMEIRO DIA NA NEON ENTREGAS</div><div class="dl hl "><span class="ty" style="--n:31;--d:0.3s">Ana Souza nº 3; Bruno Lima nº 5</span></div></div></div></div><p>Nome completo e número de todos na linha 2, logo abaixo do título. É aqui que eu confiro quem fez.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 2 de 5"><div class="slh"><p class="sln">Passo 2 de 5 · <b>Compartilhar</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="sd"><span class="ap " style="--d:0.1s"><span class="shb pu" style="--d:.4s">🔗 Compartilhar</span></span><span class="ap " style="--d:0.7s"><div class="dlg"><b>Acesso geral</b><div class="row">🔒 <span class="ap " style="--d:0.9s">Restrito ▾</span></div><span class="ap " style="--d:1.8s"><div class="row ok">🌐 <b>Qualquer pessoa com o link</b> <span class="role">Leitor ▾</span></div></span><div class="btns2"><span class="ap " style="--d:2.7s"><span class="cp2 pu" style="--d:3.0s">🔗 Copiar link</span></span><span class="ap " style="--d:3.2s"><span class="done">Concluído</span></span></div></div></span></div></div><p>Botão <b>Compartilhar</b> (em cima, à direita) → em <b>Acesso geral</b> troquem <b>Restrito</b> por <b>Qualquer pessoa com o link</b> → <b>Leitor</b> → <b>Copiar link</b> → <b>Concluído</b>.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 3 de 5"><div class="slh"><p class="sln">Passo 3 de 5 · <b>Testar o link</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="ob"><div class="okb">✅ Aba anônima abriu o documento</div><div class="badb">❌ Apareceu “Você precisa de acesso”</div></div><span class="ap " style="--d:0.6s"><p class="cap2">No Chrome: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>, colem o link e vejam se abre.</p></span></div><p>Se pedir acesso, eu também não consigo abrir. Voltem no Compartilhar e arrumem antes de entregar.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 4 de 5"><div class="slh"><p class="sln">Passo 4 de 5 · <b>Entregar no Classroom</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="cr"><div class="crh"><b>Seu trabalho</b><span class="ap " style="--d:4.6s"><span class="stt">Entregue ✅</span></span></div><span class="ap " style="--d:0.2s"><span class="crb pu" style="--d:.5s">+ Adicionar ou criar</span></span><span class="ap " style="--d:1.0s"><div class="crm"><span>Google Drive</span><span class="pu" style="--d:1.3s"><b>🔗 Link</b></span><span>Arquivo</span></div></span><span class="ap " style="--d:1.8s"><div class="crf"><span class="ty" style="--n:28;--d:2.0s">docs.google.com/document/...</span> <span class="ap " style="--d:3.3s"><span class="crb2">Adicionar link</span></span></div></span><span class="ap " style="--d:3.7s"><div class="att">📄 Se Liga – Primeiro dia</div></span><span class="ap " style="--d:4.0s"><span class="crb3 pu" style="--d:4.3s">Entregar</span></span></div></div><p>Na atividade, em <b>Seu trabalho</b>: <b>+ Adicionar ou criar</b> → <b>Link</b> → colem o link → <b>Adicionar link</b> → <b>Entregar</b>.</p></div><div class="sl" role="group" aria-roledescription="dica" aria-label="Dica 5 de 5"><div class="slh"><p class="sln">Passo 5 de 5 · <b>Cada pessoa entrega</b></p><button class="rp" type="button" title="Ver a animação de novo">↻ Ver de novo</button></div><div class="vis" aria-hidden="true"><div class="avs"><span class="ap " style="--d:0.3s"><div class="av ok"><b>👤 Ana nº 3</b><span>✅ Entregue</span></div></span><span class="ap " style="--d:0.8s"><div class="av ok"><b>👤 Bruno nº 5</b><span>✅ Entregue</span></div></span><span class="ap " style="--d:1.3s"><div class="av bad"><b>👤 Carla nº 9</b><span>❌ Não entregou</span></div></span></div><span class="ap " style="--d:2.0s"><p class="cap2">A Carla está na linha 2, mas não entregou na conta dela: fica sem a atividade.</p></span></div><p>Todo mundo do grupo faz a entrega na própria conta, com o mesmo link.</p></div></div></div><div class="nav"><button class="arw prev" type="button" aria-label="Dica anterior">◀</button><div class="dots"><button class="dot" type="button" aria-label="Ir para a dica 1" data-i="0"></button><button class="dot" type="button" aria-label="Ir para a dica 2" data-i="1"></button><button class="dot" type="button" aria-label="Ir para a dica 3" data-i="2"></button><button class="dot" type="button" aria-label="Ir para a dica 4" data-i="3"></button><button class="dot" type="button" aria-label="Ir para a dica 5" data-i="4"></button></div><button class="arw next" type="button" aria-label="Próxima dica">▶</button></div></div></details>
+ <div class="card deliver"><h3>✅ Antes de clicar em Entregar, confiram</h3><ol><li>A <b>linha 2</b> tem o nome completo e o número de todos do grupo.</li>
+  <li>O <b>Nível 1</b> está completo: as 3 mensagens e as 3 situações.</li>
+  <li>O link abre numa aba anônima.</li>
+  <li><b>Cada pessoa</b> do grupo colou o link na própria entrega e clicou em <b>Entregar</b>.</li></ol></div>
+
+ <h3>📝 Sem computador? Versão à mão</h3>
+ <div class="card paper" id="pp">
+  <p class="ponly"><b>Se Liga · Informática Empresarial · 1º ADM · Meu primeiro dia na empresa</b><br>Nomes completos e números: ______________________________________________ Turma: ____</p>
+  <ol>
+<li><b class="tag">IE1-PA1</b> No topo da folha: o título <b>SE LIGA – MEU PRIMEIRO DIA NA NEON ENTREGAS</b> e, embaixo, o nome completo e o número de todos do grupo.</li>
+<li><b class="tag">IE1-PA2</b> <b>PARTE 1 – MENSAGENS:</b> reescrevam as 3 mensagens do Nível 1 e escolham o canal das situações A, B e C, com o porquê.</li>
+<li><b class="tag">IE1-PA3</b> <b>PARTE 2 – E-MAIL:</b> escrevam o e-mail para a cliente Marta Lima (com Para, Assunto, saudação, texto, despedida e assinatura) e 3 sinais de golpe.</li>
+<li><b class="tag">IE1-PA4</b> <b>PARTE 3 – BOATO:</b> respondam as 5 perguntas da checagem e escrevam o comunicado oficial.</li></ol>
+  <p>Os nomes e números de todos vão <b>no topo da folha</b>. Cada pessoa do grupo tira foto de todas as folhas e anexa na própria entrega do Classroom.</p>
+  <button class="btn print" type="button" data-print="pp">🖨️ Imprimir esta folha</button>
+ </div>
+</section></main>
+<footer>Informática Empresarial · 1º ADM · Prof. Rocco · Se Liga</footer>
+<div class="toast" id="toast" role="status"></div>
+<div id="printarea"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let store={};try{store=JSON.parse(localStorage.getItem('neon-v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('neon-v1',JSON.stringify(store))}catch(e){}};
+function show(id){$$('main > section').forEach(s=>s.hidden=s.id!==id);$('#home-btn').hidden=id==='home';window.scrollTo(0,0);try{history.replaceState(null,'','#'+id)}catch(e){}}
+$$('input[data-save]').forEach(i=>{i.checked=!!store[i.dataset.save];i.onchange=()=>{store[i.dataset.save]=i.checked;save()}});
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+$$('[data-cp]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.cp).innerText;
+ try{await navigator.clipboard.writeText(t);toast('Código copiado! Agora cole no editor.')}
+ catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.cp));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Código selecionado: aperte Ctrl+C')}});
+$$('[data-say]').forEach(b=>b.onclick=()=>{if(!('speechSynthesis' in window)){toast('Seu navegador não lê em voz alta');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.getElementById(b.dataset.say).innerText);u.lang='pt-BR';u.rate=.95;speechSynthesis.speak(u)});
+$$('[data-print]').forEach(b=>b.onclick=()=>{const a=$('#printarea');a.innerHTML='';const c=document.getElementById(b.dataset.print).cloneNode(true);c.removeAttribute('id');a.appendChild(c);document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),800)});
+
+
+
+const anim=$('#animt');let animOn=true;
+try{const v=localStorage.getItem('neon-anim');animOn=v===null?!matchMedia('(prefers-reduced-motion: reduce)').matches:v==='1'}catch(e){}
+function setAnim(v){animOn=v;document.body.classList.toggle('anim-on',v);anim.setAttribute('aria-pressed',v);anim.textContent=v?'✨ Animação ligada':'✨ Animação desligada';try{localStorage.setItem('neon-anim',v?'1':'0')}catch(e){}replay()}
+function replay(){$$('.car').forEach(c=>{const s=c.querySelectorAll('.sl')[c._i||0];if(s){s.classList.remove('play');void s.offsetWidth;s.classList.add('play')}})}
+anim.onclick=()=>setAnim(!animOn);
+$$('.car').forEach(c=>{const n=+c.dataset.n,tr=c.querySelector('.track'),pv=c.querySelector('.prev'),nx=c.querySelector('.next'),ds=[...c.querySelectorAll('.dot')],sls=[...c.querySelectorAll('.sl')];c._i=0;
+ const go=j=>{const i=Math.max(0,Math.min(n-1,j));c._i=i;tr.style.transform=`translateX(${-100*i}%)`;pv.disabled=i===0;nx.disabled=i===n-1;ds.forEach((d,k)=>d.setAttribute('aria-current',k===i));
+  sls.forEach((s,k)=>{s.setAttribute('aria-hidden',k!==i);s.classList.remove('play')});void sls[i].offsetWidth;sls[i].classList.add('play')};
+ pv.onclick=()=>go(c._i-1);nx.onclick=()=>go(c._i+1);ds.forEach(d=>d.onclick=()=>go(+d.dataset.i));
+ sls.forEach(s=>s.querySelector('.rp').onclick=()=>{s.classList.remove('play');void s.offsetWidth;s.classList.add('play')});
+ c.tabIndex=0;c.onkeydown=e=>{if(e.key==='ArrowRight')go(c._i+1);if(e.key==='ArrowLeft')go(c._i-1)};
+ let x0=null;const vp=c.querySelector('.vp');vp.addEventListener('pointerdown',e=>{x0=e.clientX});
+ vp.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(c._i+(dx<0?1:-1))});
+ c.closest('details').addEventListener('toggle',()=>go(c._i));
+ go(0)});
+setAnim(animOn);
+</script>
+</body></html>
